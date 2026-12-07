@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Breeding.cs" />
+    <Reference Include="assembly_valheim;UnityEngine.CoreModule">
+      <HintPath>$(VALHEIM_DIR)/valheim_Data/Managed/%(Identity).dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
