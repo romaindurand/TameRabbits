@@ -10,6 +10,16 @@ Kits are smaller than adult hares and inherit tameness as they grow. Existing ha
 
 Install BepInExPack for Valheim and import the ZIP into your mod manager, or copy `plugins/TameRabbits.dll` from the ZIP into `BepInEx/plugins`. In multiplayer, install TameRabbits on the host or dedicated server and all clients. The game simulates each hare on its current network owner, and all peers need the kit prefab to load it.
 
+## Changelog
+
+### 1.0.2 (2026-12-09)
+
+- Restored normal movement and fleeing behavior for wild hares. Existing hares regain this behavior when their area loads and keep their taming and breeding progress.
+
+### 1.0.1 (2026-12-07)
+
+- Added carrot taming and breeding for Mistlands hares. Tamed pairs can produce kits that grow into tame adults.
+
 ## Building locally
 
 Set `VALHEIM_DIR` to the Valheim installation and `BEPINEX_DIR` to your BepInEx profile directory. Run `make` to build and deploy the DLL or `make package` to build, test the breeding settings, and create the ZIP in `dist/`.

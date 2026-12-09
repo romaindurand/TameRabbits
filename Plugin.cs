@@ -12,7 +12,7 @@ namespace TameRabbits
     public sealed class Plugin : BaseUnityPlugin
     {
         private const string Guid = "fr.romaindurand.tamerabbits";
-        private const string Version = "1.0.2";
+        private const string Version = "1.0.3";
         private const string HareName = "Hare";
         private const string KitName = "TameRabbits_HareKit";
 
