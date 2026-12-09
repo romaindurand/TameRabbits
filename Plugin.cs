@@ -12,7 +12,7 @@ namespace TameRabbits
     public sealed class Plugin : BaseUnityPlugin
     {
         private const string Guid = "fr.romaindurand.tamerabbits";
-        private const string Version = "1.0.1";
+        private const string Version = "1.0.2";
         private const string HareName = "Hare";
         private const string KitName = "TameRabbits_HareKit";
 
@@ -50,14 +50,12 @@ namespace TameRabbits
                 GameObject wildHare = prefabs[hareIndex];
                 var wildAI = wildHare.GetComponent<AnimalAI>();
                 var wildCharacter = wildHare.GetComponent<Character>();
-                var boarAI = boar.GetComponent<MonsterAI>();
-                var boarTameable = boar.GetComponent<Tameable>();
                 var boarBreeding = boar.GetComponent<Procreation>();
                 var boarGrowth = boarBreeding && boarBreeding.m_offspring
                     ? boarBreeding.m_offspring.GetComponent<Growup>()
                     : null;
                 var carrotItem = carrot.GetComponent<ItemDrop>();
-                if (!wildAI || !wildCharacter || !boarAI || !boarTameable || !boarBreeding ||
+                if (!wildAI || !wildCharacter || !boarBreeding ||
                     !boarGrowth || !carrotItem || prefabs.Exists(prefab => prefab && prefab.name == KitName))
                 {
                     log.LogWarning("Cannot configure hares. The creature components or kit prefab are incompatible.");
@@ -73,7 +71,7 @@ namespace TameRabbits
                 {
                     var adult = Object.Instantiate(wildHare, templates.transform, false);
                     adult.name = HareName;
-                    ConfigureAdult(adult, boarAI, boarTameable, carrotItem);
+                    ConfigureAdult(adult, carrotItem, prefabs);
 
                     var kit = Object.Instantiate(wildHare, templates.transform, false);
                     kit.name = KitName;
@@ -103,49 +101,21 @@ namespace TameRabbits
             }
         }
 
-        private static void ConfigureAdult(GameObject adult, MonsterAI boarAI, Tameable boarTameable, ItemDrop carrot)
+        private static void ConfigureAdult(GameObject adult, ItemDrop carrot, List<GameObject> prefabs)
         {
-            var animal = adult.GetComponent<AnimalAI>();
-            string movement = JsonUtility.ToJson(animal);
-            Object.DestroyImmediate(animal);
+            var tameable = adult.AddComponent<Tameable>();
+            // Keep the feeding interval for hares that already have a saved feeding timestamp.
+            tameable.m_fedDuration = 600f;
+            SetEffect(tameable.m_tamedEffect, "fx_creature_tamed", prefabs);
+            SetEffect(tameable.m_sootheEffect, "vfx_creature_soothed", prefabs);
+            adult.AddComponent<HareFeeding>().SetFood(carrot);
+        }
 
-            // Unity requires CharacterDrop to be removed before its required Character.
-            var drops = adult.GetComponent<CharacterDrop>();
-            string dropSettings = drops ? JsonUtility.ToJson(drops) : null;
-            if (drops)
-                Object.DestroyImmediate(drops);
-
-            // MonsterAI uses Humanoid to consume items. Keep the hare's Character settings.
-            var character = adult.GetComponent<Character>();
-            string appearance = JsonUtility.ToJson(character);
-            Object.DestroyImmediate(character);
-            if (character)
-                throw new InvalidOperationException("Could not remove the original Character from the adult hare.");
-
-            var humanoid = adult.AddComponent<Humanoid>();
-            JsonUtility.FromJsonOverwrite(appearance, humanoid);
-            humanoid.m_defaultItems = Array.Empty<GameObject>();
-            humanoid.m_randomWeapon = Array.Empty<GameObject>();
-            humanoid.m_randomArmor = Array.Empty<GameObject>();
-            humanoid.m_randomShield = Array.Empty<GameObject>();
-            humanoid.m_randomSets = Array.Empty<Humanoid.ItemSet>();
-            humanoid.m_randomItems = Array.Empty<Humanoid.RandomItem>();
-
-            if (dropSettings != null)
-                JsonUtility.FromJsonOverwrite(dropSettings, adult.AddComponent<CharacterDrop>());
-
-            var ai = adult.AddComponent<MonsterAI>();
-            JsonUtility.FromJsonOverwrite(movement, ai);
-            ai.m_alertRange = boarAI.m_alertRange;
-            ai.m_fleeIfNotAlerted = boarAI.m_fleeIfNotAlerted;
-            ai.m_fleeIfHurtWhenTargetCantBeReached = boarAI.m_fleeIfHurtWhenTargetCantBeReached;
-            ai.m_attackPlayerObjects = false;
-            ai.m_consumeItems = new List<ItemDrop> { carrot };
-            ai.m_consumeRange = boarAI.m_consumeRange;
-            ai.m_consumeSearchRange = boarAI.m_consumeSearchRange;
-            ai.m_consumeSearchInterval = boarAI.m_consumeSearchInterval;
-
-            JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(boarTameable), adult.AddComponent<Tameable>());
+        private static void SetEffect(EffectList effect, string name, List<GameObject> prefabs)
+        {
+            GameObject prefab = prefabs.Find(candidate => candidate && candidate.name == name);
+            if (prefab)
+                effect.m_effectPrefabs = new[] { new EffectList.EffectData { m_prefab = prefab } };
         }
 
         [HarmonyPatch(typeof(SpawnSystem), "Spawn")]
@@ -163,32 +133,6 @@ namespace TameRabbits
 
                 __0 = __0.Clone();
                 __0.m_prefab = adult;
-            }
-        }
-
-        [HarmonyPatch(typeof(ZSyncAnimation), nameof(ZSyncAnimation.SetBool), typeof(int), typeof(bool))]
-        private static class HareBoolAnimation
-        {
-            private static readonly int Alert = Animator.StringToHash("alert");
-            private static readonly int Sleeping = Animator.StringToHash("sleeping");
-
-            private static bool Prefix(ZSyncAnimation __instance, int __0)
-            {
-                // The hare controller has neither of these MonsterAI animation parameters.
-                if (__0 != Alert && __0 != Sleeping)
-                    return true;
-
-                string prefab = Utils.GetPrefabName(__instance.gameObject);
-                return prefab != HareName && prefab != KitName;
-            }
-        }
-
-        [HarmonyPatch(typeof(ZSyncAnimation), nameof(ZSyncAnimation.SetTrigger), typeof(string))]
-        private static class HareEatingAnimation
-        {
-            private static bool Prefix(ZSyncAnimation __instance, string __0)
-            {
-                return __0 != "consume" || Utils.GetPrefabName(__instance.gameObject) != HareName;
             }
         }
     }

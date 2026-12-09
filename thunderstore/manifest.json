@@ -1,7 +1,7 @@
 {
   "name": "TameRabbits",
-  "version_number": "1.0.1",
+  "version_number": "1.0.2",
   "website_url": "https://github.com/romaindurand/TameRabbits",
-  "description": "Tame and breed hares with carrots. Uses native boar taming and breeding with twice the local population limit.",
+  "description": "Tame and breed Mistlands hares with carrots. Wild hares still flee from threats.",
   "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
 }

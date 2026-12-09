@@ -1,10 +1,10 @@
 # TameRabbits
 
-Tame the hares of the Mistlands with carrots. Drop carrots inside an enclosure, then back away so the hares can calm down and eat. Taming uses the same feeding and progress rules as boars.
+Tame the hares of the Mistlands with carrots. Wild hares flee from threats as they do in vanilla. Drop carrots inside an enclosure, then back away so the hares can calm down and eat.
 
-Keep two tamed adults close together, calm, and fed with carrots to breed them. TameRabbits uses the boar's breeding distances, pregnancy, and growth settings. Hares can start new pregnancies below twice the boar population limit. In Valheim 1.0.32, that means a threshold of **10 hares within 10 metres**, counting adults and kits. Pregnancies already underway can finish.
+Keep two tamed adults close together, calm, and fed with carrots to breed them. In Valheim 1.0.32, partners must be within 3 metres of each other. A pregnancy can start when there are fewer than **10 hares within 10 metres**, counting adults and kits. Gestation lasts 1 minute, and kits mature after 50 minutes. Pregnancies already underway can finish if the population reaches the threshold.
 
-Kits are smaller than adult hares and inherit tameness as they grow. Existing Mistlands hares can be tamed when their area loads with the mod.
+Kits are smaller than adult hares and inherit tameness as they grow. Existing hares use their native AI when their area loads with the mod. Taming progress and breeding data are stored on the same creatures across upgrades.
 
 ## Installation
 

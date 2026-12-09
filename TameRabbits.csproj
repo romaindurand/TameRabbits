@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <ValheimManagedDir>$(VALHEIM_DIR)/valheim_Data/Managed</ValheimManagedDir>
   </PropertyGroup>
   <ItemGroup>
@@ -13,7 +13,7 @@
       <HintPath>$(BEPINEX_DIR)/core/%(Identity).dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="assembly_valheim;assembly_utils;UnityEngine;UnityEngine.CoreModule;UnityEngine.AnimationModule;UnityEngine.JSONSerializeModule">
+    <Reference Include="assembly_valheim;assembly_utils;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule">
       <HintPath>$(ValheimManagedDir)/%(Identity).dll</HintPath>
       <Private>false</Private>
     </Reference>
