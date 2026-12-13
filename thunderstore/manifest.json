@@ -1,7 +1,7 @@
 {
   "name": "TameRabbits",
-  "version_number": "1.0.3",
+  "version_number": "1.0.4",
   "website_url": "https://github.com/romaindurand/TameRabbits",
-  "description": "Tame and breed Mistlands hares with carrots. Wild hares still flee from threats.",
+  "description": "Tame and breed Mistlands hares with carrots.",
   "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
 }
